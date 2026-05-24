@@ -45,16 +45,16 @@
 :root {
   /* default font vars (can be overridden by data-font presets) */
   --font-main: 'Inter', system-ui, sans-serif;
-  --font-heading: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
-  --font-display: 'ArcaneWhispers', 'Playfair Display', serif;
-  --font-script: 'Lovalina', 'Inter', system-ui, sans-serif;
-  --font-celtic: 'CelticAstrologer', 'Playfair Display', serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-script: 'Inter', system-ui, sans-serif;
+  --font-celtic: 'Inter', system-ui, sans-serif;
 }
 
-/* Preset: compact (headings Arcane, body Inter) */
+/* Preset: clean modern (simple body + medium-bold headings) */
 html[data-font="default"] {
   --font-main: 'Inter', system-ui, sans-serif;
-  --font-heading: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
 }
 
 /* Preset: use all custom fonts visibly (headings Arcane, body Lovalina, accents Celtic) */
@@ -68,13 +68,15 @@ html[data-font="all"] {
 
 /* Preset: minimal (all text uses Lovalina) */
 html[data-font="minimal"] {
-  --font-main: 'Lovalina', 'Inter', system-ui, sans-serif;
-  --font-heading: 'Lovalina', 'Playfair Display', serif;
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
 }
 
 /* Global heading styles: unify headings across the app */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+  font-family: var(--font-heading);
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 /* Responsive typography and container */
@@ -208,6 +210,7 @@ body {
   background: #0a0a1a;
   color: #f0f0ff;
   font-family: var(--font-main);
+  font-weight: 500;
   overflow-x: hidden;
 }
 

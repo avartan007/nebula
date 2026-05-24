@@ -1,4 +1,4 @@
-# AI Development Journal — Nebula Clone
+# AI Development Journal — Nebula Astrology App
 
 Date range: 2026-05-24  
 Primary AI assistant: GitHub Copilot Chat (in-editor)

@@ -1,4 +1,4 @@
-# Reflection — Nebula Clone
+# Reflection — Nebula Astrology App
 
 Date: 2026-05-24
 

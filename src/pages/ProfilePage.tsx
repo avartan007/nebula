@@ -137,7 +137,6 @@ export default function ProfilePage({ userSign, savedChart, onSignChange, onRese
 
       <button
         onClick={() => setShowPremium(!showPremium)}
-        aria-expanded={showPremium}
         aria-controls="premium-features"
         title="Toggle premium features"
         className="w-full glass rounded-2xl p-4 bg-gradient-to-r from-cosmic-gold/10 via-cosmic-purple/10 to-cosmic-pink/10 border border-cosmic-gold/20 text-left"
@@ -154,7 +153,7 @@ export default function ProfilePage({ userSign, savedChart, onSignChange, onRese
         </div>
 
         {showPremium && (
-          <div className="mt-4 space-y-2 animate-fade-in-up" onClick={e => e.stopPropagation()}>
+          <div id="premium-features" className="mt-4 space-y-2 animate-fade-in-up" onClick={e => e.stopPropagation()}>
             {premiumFeatures.map((feature, i) => (
               <div key={i} className="flex items-center gap-2">
                 <Sparkles size={12} className="text-cosmic-gold" />
