@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log
+package-lock.json
+.env
+.DS_Store
+
+# Vite / build
+dist/
+/.vite
+
+# Local font attachments (moved into public/fonts/)
+arcane-whispers/
+lovalina-font/
+101-celtic-astrologer-font/
+
+# Optional: OS files
+.DS_Store
+.vscode/
+coverage/
+

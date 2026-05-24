@@ -1,0 +1,405 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Add your local font files to `public/fonts/<folder>/` (example below):
+  - public/fonts/arcane-whispers/ArcaneWhispers-PersonalUse.ttf
+  - public/fonts/lovalina/LovalinafreeRegular-MVDEn.otf
+  - public/fonts/101-celtic/101CelticAstrologer-wGRw.ttf
+
+  Then these @font-face rules will load them for use across the app.
+*/
+@font-face {
+  font-family: 'ArcaneWhispers';
+  src: url('/fonts/arcane-whispers/ArcaneWhispers-PersonalUse.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lovalina';
+  src: url('/fonts/lovalina/LovalinafreeRegular-MVDEn.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CelticAstrologer';
+  src: url('/fonts/101-celtic/101CelticAstrologer-wGRw.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Example utility classes to mix and match fonts */
+.font-display-arcane { font-family: var(--font-display); }
+.font-script-lovalina { font-family: var(--font-script); }
+.font-celtic { font-family: var(--font-celtic); }
+.font-heading-combo { font-family: var(--font-heading); }
+
+/* CSS-driven font presets: change the `data-font` attribute on <html> to switch modes.
+   Example: document.documentElement.setAttribute('data-font','all') */
+:root {
+  /* default font vars (can be overridden by data-font presets) */
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-heading: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+  --font-display: 'ArcaneWhispers', 'Playfair Display', serif;
+  --font-script: 'Lovalina', 'Inter', system-ui, sans-serif;
+  --font-celtic: 'CelticAstrologer', 'Playfair Display', serif;
+}
+
+/* Preset: compact (headings Arcane, body Inter) */
+html[data-font="default"] {
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-heading: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+}
+
+/* Preset: use all custom fonts visibly (headings Arcane, body Lovalina, accents Celtic) */
+html[data-font="all"] {
+  --font-main: 'Lovalina', 'Inter', system-ui, sans-serif;
+  --font-heading: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+  --font-display: 'ArcaneWhispers', 'Playfair Display', serif;
+  --font-script: 'Lovalina', 'Inter', system-ui, sans-serif;
+  --font-celtic: 'CelticAstrologer', 'Playfair Display', serif;
+}
+
+/* Preset: minimal (all text uses Lovalina) */
+html[data-font="minimal"] {
+  --font-main: 'Lovalina', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Lovalina', 'Playfair Display', serif;
+}
+
+/* Global heading styles: unify headings across the app */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'ArcaneWhispers', 'Lovalina', 'Playfair Display', serif;
+}
+
+/* Responsive typography and container */
+html {
+  /* Scale base font between 14px and 18px depending on viewport */
+  font-size: clamp(14px, 1rem + 0.4vw, 18px);
+}
+
+/* Heading sizes scale fluidly */
+h1 { font-size: clamp(1.5rem, 2.5vw + 1rem, 2.5rem); }
+h2 { font-size: clamp(1.25rem, 2vw + 0.8rem, 2rem); }
+h3 { font-size: clamp(1.125rem, 1.6vw + 0.6rem, 1.5rem); }
+
+/* Utility container that expands on large screens */
+.app-container {
+  width: 100%;
+  max-width: 42rem; /* ~672px */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .app-container { max-width: 64rem; /* 1024px */ }
+}
+
+@media (min-width: 1280px) {
+  .app-container { max-width: 88rem; /* 1408px */ }
+}
+
+/* Mobile specific refinements */
+@media (max-width: 640px) {
+  /* More comfortable padding on small screens */
+  .app-container { padding-left: 1rem; padding-right: 1rem; }
+
+  /* Make primary buttons larger/tappable */
+  .w-full.py-3, .w-full.py-3.5, .w-full.py-2.5 { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+
+  /* Bottom sheet modals should fill most of the screen */
+  .share-modal-content { max-height: 86vh; border-radius: 1rem 1rem 0 0; }
+
+  /* Ensure header spacing is tight on mobile */
+  header { padding: 0.5rem 0.75rem; }
+
+  /* Stack small grids to single column where appropriate */
+  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-3.responsive-collapse { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Tablet adjustments: slightly larger container */
+  .app-container { max-width: 48rem; }
+}
+
+
+:root {
+  --color-nebula-900: #0a0a1a;
+  --color-nebula-800: #12122e;
+  --color-nebula-700: #1a1a42;
+  --color-nebula-600: #252560;
+  --color-nebula-500: #3a3a80;
+  --color-nebula-400: #5858a8;
+  --color-nebula-300: #8080c0;
+  --color-nebula-100: #d8d8ec;
+  --color-cosmic-purple: #7c3aed;
+  --color-cosmic-blue: #3b82f6;
+  --color-cosmic-pink: #ec4899;
+  --color-cosmic-gold: #f59e0b;
+  --color-cosmic-teal: #14b8a6;
+  --color-cosmic-red: #ef4444;
+  --color-cosmic-green: #22c55e;
+  --color-star-white: #f0f0ff;
+  --color-star-dim: #a0a0c0;
+}
+
+.sign-aries { --sign-color: #ef4444; color: #ef4444; }
+.sign-taurus { --sign-color: #22c55e; color: #22c55e; }
+.sign-gemini { --sign-color: #eab308; color: #eab308; }
+.sign-cancer { --sign-color: #94a3b8; color: #94a3b8; }
+.sign-leo { --sign-color: #f97316; color: #f97316; }
+.sign-virgo { --sign-color: #84cc16; color: #84cc16; }
+.sign-libra { --sign-color: #ec4899; color: #ec4899; }
+.sign-scorpio { --sign-color: #dc2626; color: #dc2626; }
+.sign-sagittarius { --sign-color: #8b5cf6; color: #8b5cf6; }
+.sign-capricorn { --sign-color: #6b7280; color: #6b7280; }
+.sign-aquarius { --sign-color: #06b6d4; color: #06b6d4; }
+.sign-pisces { --sign-color: #6366f1; color: #6366f1; }
+
+.element-fire { color: #ef4444; }
+.element-earth { color: #22c55e; }
+.element-air { color: #60a5fa; }
+.element-water { color: #6366f1; }
+
+.element-fire-surface {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.element-water-surface {
+  background-color: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #6366f1;
+}
+
+.element-air-surface {
+  background-color: rgba(96, 165, 250, 0.08);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #60a5fa;
+}
+
+.element-earth-surface {
+  background-color: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 180, 0.3);
+  border-radius: 3px;
+}
+
+body {
+  background: #0a0a1a;
+  color: #f0f0ff;
+  font-family: var(--font-main);
+  overflow-x: hidden;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.6); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 60s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.glass {
+  background: rgba(18, 18, 46, 0.6);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(120, 120, 180, 0.15);
+}
+
+.glass-light {
+  background: rgba(30, 30, 60, 0.4);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 120, 180, 0.1);
+}
+
+/* Utility for chat height instead of inline style */
+.chat-height {
+  height: calc(100vh - 160px);
+}
+
+/* small animation delay utilities used for typing dots */
+.delay-0 { animation-delay: 0ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-450 { animation-delay: 450ms; }
+
+/* Gradient utilities using a CSS variable --sign-color for dynamic sign colors */
+.sign-gradient {
+  background: linear-gradient(135deg, rgba(0,0,0,0));
+}
+.sign-gradient[data-variant="soft"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sign-color) 20%, transparent), color-mix(in srgb, var(--sign-color) 40%, transparent));
+}
+.sign-ring {
+  background: linear-gradient(135deg, rgba(0,0,0,0));
+}
+.sign-ring[data-variant="soft"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sign-color) 20%, transparent), color-mix(in srgb, var(--sign-color) 50%, transparent));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #c084fc, #818cf8, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chart-ring {
+  fill: none;
+  stroke-width: 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
+
+.cosmic-border {
+  background: linear-gradient(135deg, rgba(124,58,237,0.5), rgba(59,130,246,0.5));
+  padding: 1px;
+  border-radius: 1rem;
+}
+
+.cosmic-border-inner {
+  background: rgba(10,10,26,0.95);
+  border-radius: calc(1rem - 1px);
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6, #ec4899);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(124,58,237,0.5), 0 0 40px rgba(124,58,237,0.3);
+}
+
+.ring-glow {
+  box-shadow: 0 0 0 1px rgba(124,58,237,0.3), 0 0 20px rgba(124,58,237,0.15);
+}
+
+select option {
+  background: #12122e;
+  color: #f0f0ff;
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-count-up {
+  animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes orbiting {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+.animate-orbit {
+  animation: orbiting 20s linear infinite;
+}
